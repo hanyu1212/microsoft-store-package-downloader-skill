@@ -8,13 +8,13 @@
 
 ## 功能
 
-- 下载 `.msix`、`.msixbundle`、`.appx` 和 `.appxbundle`。
-- 下载微软返回的架构中立依赖包。
-- 支持 `x64`、`x86`、`arm64`、`arm` 或全部架构。
-- 仅接受来自 `*.delivery.mp.microsoft.com` 的安装包。
-- 下载完成后验证数字签名。
-- 生成 `package-manifest.json` 和可移动使用的 `install.ps1`。
-- 内置 OpenAI Codex Product ID：`9PLM9XGG6VKS`。
+- 下载微软 FE3 服务返回的 `.msix`、`.msixbundle`、`.appx` 和 `.appxbundle` 文件。
+- 保留返回结果中的 neutral 包和与所选架构匹配的包，但不保证自动解析或补齐全部依赖。
+- 可按 `x64`、`x86`、`arm64`、`arm` 筛选，或选择 `all`；实际可用架构由应用发布者决定。
+- 仅从 `delivery.mp.microsoft.com` 及其子域名下载安装包文件。
+- 下载后要求 `Get-AuthenticodeSignature` 返回 `Valid`，并计算 SHA-256；这不等于单独确认签名者一定是 Microsoft 或 OpenAI。
+- 生成 `package-manifest.json` 和 `install.ps1`；移动使用时应保持整个输出目录及其中的包文件不变。
+- 默认使用 OpenAI Codex Product ID `9PLM9XGG6VKS`，也可以通过 `-ProductId` 覆盖。
 
 ## 安装 Skill
 

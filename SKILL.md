@@ -1,6 +1,6 @@
 ---
 name: microsoft-store-package-downloader
-description: Download complete, original Windows Microsoft Store application packages and dependencies as signed MSIX, MSIXBundle, APPX, or APPXBundle files by Product ID, with OpenAI Codex Product ID 9PLM9XGG6VKS built in. Use when a Windows user cannot use the Microsoft Store client, explicitly wants the full or offline installer rather than a bootstrapper, provides an apps.microsoft.com URL or Product ID, or needs a transferable package installable with Add-AppxPackage. Do not use for macOS DMG or PKG downloads.
+description: Download complete, original Windows Microsoft Store application packages and candidate dependency packages returned by Microsoft as signed MSIX, MSIXBundle, APPX, or APPXBundle files by Product ID, with OpenAI Codex Product ID 9PLM9XGG6VKS built in. Use when a Windows user cannot use the Microsoft Store client, explicitly wants the full or offline installer rather than a bootstrapper, provides an apps.microsoft.com URL or Product ID, or needs a transferable package installable with Add-AppxPackage. Do not use for macOS DMG or PKG downloads.
 ---
 
 # Microsoft Store Package Downloader
@@ -42,7 +42,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "<output-directory>\install.
 - Accept package URLs only from `*.delivery.mp.microsoft.com`.
 - Require a valid Authenticode package signature and calculate SHA-256.
 - Preserve publisher signatures. Never unpack, modify, repackage, re-sign, or bypass certificate checks.
-- Download architecture-neutral packages plus the requested architecture. Default to `x64`, or use `arm64` on ARM64 Windows.
+- From the FE3 results, retain neutral packages and packages matching the requested architecture. Do not claim that this resolves every dependency. Default to `x64`, or use `arm64` on ARM64 Windows.
 - Explain that some Store products require account entitlement or a license and may not support offline sideloading even when package files are available.
 
 ## Bundled Protocol Files

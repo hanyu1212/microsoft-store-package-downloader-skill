@@ -12,13 +12,13 @@ SHA-256 hashes plus an offline installation script.
 
 ## Features
 
-- Downloads `.msix`, `.msixbundle`, `.appx`, and `.appxbundle` files.
-- Includes architecture-neutral dependencies when Microsoft returns them.
-- Supports `x64`, `x86`, `arm64`, `arm`, or all architectures.
-- Restricts package downloads to `*.delivery.mp.microsoft.com`.
-- Verifies package signatures before reporting success.
-- Generates `package-manifest.json` and a portable `install.ps1`.
-- Defaults to the OpenAI Codex Product ID: `9PLM9XGG6VKS`.
+- Downloads `.msix`, `.msixbundle`, `.appx`, and `.appxbundle` files returned by Microsoft's FE3 service.
+- Keeps returned neutral packages and packages matching the selected architecture. It does not guarantee complete dependency resolution.
+- Can filter for `x64`, `x86`, `arm64`, `arm`, or `all`; actual availability depends on the app publisher.
+- Accepts package files only from `delivery.mp.microsoft.com` and its subdomains.
+- Requires `Get-AuthenticodeSignature` to report `Valid` and calculates SHA-256. This does not independently verify that the signer is Microsoft or OpenAI.
+- Generates `package-manifest.json` and an `install.ps1` that can be moved together with the complete output directory.
+- Uses the OpenAI Codex Product ID `9PLM9XGG6VKS` by default; `-ProductId` can override it.
 
 ## Install The Skill
 
