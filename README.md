@@ -1,5 +1,7 @@
 # Microsoft Store Package Downloader Skill
 
+[English](README.md) | [简体中文](README.zh-CN.md)
+
 A Codex skill for downloading complete, original Microsoft Store packages
 instead of the small Store Installer bootstrapper.
 
@@ -61,6 +63,9 @@ powershell -NoProfile -ExecutionPolicy Bypass `
 
 ## Important Notes
 
+- This skill is Windows-only. Microsoft Store packages use the Windows
+  MSIX/APPX distribution system. It does not download macOS `.dmg` or `.pkg`
+  installers.
 - This project does not download the approximately 1 MB Store Installer
   bootstrapper. It downloads the complete application package exposed by
   Microsoft's update service.

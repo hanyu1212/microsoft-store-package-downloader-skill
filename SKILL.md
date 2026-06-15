@@ -1,11 +1,13 @@
 ---
 name: microsoft-store-package-downloader
-description: Download complete, original Microsoft Store application packages and dependencies as signed MSIX, MSIXBundle, APPX, or APPXBundle files by Product ID, with OpenAI Codex Product ID 9PLM9XGG6VKS built in. Use when a user cannot use the Microsoft Store client, explicitly wants the full or offline installer rather than a bootstrapper, provides an apps.microsoft.com URL or Product ID, or needs a transferable package installable with Add-AppxPackage.
+description: Download complete, original Windows Microsoft Store application packages and dependencies as signed MSIX, MSIXBundle, APPX, or APPXBundle files by Product ID, with OpenAI Codex Product ID 9PLM9XGG6VKS built in. Use when a Windows user cannot use the Microsoft Store client, explicitly wants the full or offline installer rather than a bootstrapper, provides an apps.microsoft.com URL or Product ID, or needs a transferable package installable with Add-AppxPackage. Do not use for macOS DMG or PKG downloads.
 ---
 
 # Microsoft Store Package Downloader
 
 Download complete application packages from Microsoft's Display Catalog, FE3 update service, and Delivery Optimization CDN. Do not use the small `get.microsoft.com` Store Installer bootstrapper.
+
+This skill is Windows-only. If the user requests a macOS `.dmg` or `.pkg`, explain that Microsoft Store Product IDs and MSIX packages do not apply and use the product's official macOS distribution channel instead.
 
 ## Workflow
 
