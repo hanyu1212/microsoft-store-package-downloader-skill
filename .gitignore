@@ -1,0 +1,19 @@
+# Downloaded Microsoft Store packages
+*.appx
+*.appxbundle
+*.eappx
+*.emsix
+*.msix
+*.msixbundle
+*.download
+
+# Generated download directories and manifests
+microsoft-store-downloads/
+package-manifest.json
+install.ps1
+
+# Local tooling
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

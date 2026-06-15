@@ -1,0 +1,4 @@
+interface:
+  display_name: "Microsoft Store 完整安装包下载"
+  short_description: "下载完整微软商店 MSIX 安装包、依赖并验证官方签名"
+  default_prompt: "Use $microsoft-store-package-downloader to download the complete signed Codex MSIX package and dependencies."
